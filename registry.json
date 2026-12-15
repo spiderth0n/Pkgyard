@@ -1,0 +1,25 @@
+{
+  "packages": [
+    {
+      "filename": "hello_pkgyard-0.1.0-py3-none-any.whl",
+      "kind": "python",
+      "name": "hello-pkgyard",
+      "requires_python": ">=3.9",
+      "sha256": "358a81c541123ca3618b11a8b3597a7b746014178201bfa02e9fe61faf144b01",
+      "size": 1415,
+      "summary": "Tiny sample package served by the Pkgyard index.",
+      "version": "0.1.0"
+    },
+    {
+      "filename": "hello_pkgyard-0.1.0.tar.gz",
+      "kind": "python",
+      "name": "hello-pkgyard",
+      "requires_python": ">=3.9",
+      "sha256": "ca9983c0a8015fca88cb530d0e34c5f07b74be6578e681bf38095ec0362845d0",
+      "size": 654,
+      "summary": "Tiny sample package served by the Pkgyard index.",
+      "version": "0.1.0"
+    }
+  ],
+  "schema": 1
+}

@@ -1,0 +1,106 @@
+{
+  "name": "pkgyard",
+  "version": "0.1.0",
+  "description": "Package registry served from a GitHub repo: list, inspect and add Python/npm/Docker packages and rebuild the static PEP 503 + npm index.",
+  "transport": "stdio",
+  "command": "python",
+  "args": [
+    "-m",
+    "pkgyard.mcp_server"
+  ],
+  "env": {
+    "PKGYARD_ROOT": "."
+  },
+  "tools": [
+    {
+      "name": "list_packages",
+      "description": "List packages in the registry, optionally filtered by kind or a search query.",
+      "parameters": [
+        {
+          "name": "kind",
+          "type": "string",
+          "description": "python, npm or docker.",
+          "required": false
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "description": "Substring of name or summary.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "package_info",
+      "description": "Full details for one package: all versions, hashes and install commands.",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Package name.",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "description": "python, npm or docker.",
+          "required": false
+        },
+        {
+          "name": "base_url",
+          "type": "string",
+          "description": "Public URL of the site.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "add_package",
+      "description": "Register a wheel/sdist/npm tarball (local file path) or a docker image reference.",
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "description": "File path or image reference.",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "description": "python, npm or docker.",
+          "required": false
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "description": "One line description.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "build_index",
+      "description": "Regenerate the static PEP 503 / npm index, catalog and PWA site.",
+      "parameters": [
+        {
+          "name": "out",
+          "type": "string",
+          "description": "Output dir (default <root>/site).",
+          "required": false
+        },
+        {
+          "name": "base_url",
+          "type": "string",
+          "description": "Public URL of the site.",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "permissions": [
+    "filesystem",
+    "network"
+  ],
+  "models": [],
+  "size_mb": 1
+}
